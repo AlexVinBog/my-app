@@ -88,19 +88,71 @@ main { position: relative; z-index: 1; min-height: 100%; }
   min-height: 100dvh;
 }
 
+.card-flip {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: min(515px, calc(100dvh - var(--top) - var(--notify-height) - var(--bar-height) - var(--bar-bottom) - 40px));
+  min-height: max-content;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
 .card {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  max-width: 420px;
-  /* На низких экранах карточка сжимается за счёт пустого места над полосой */
-  height: min(515px, calc(100dvh - var(--top) - var(--notify-height) - var(--bar-height) - var(--bar-bottom) - 40px));
-  min-height: max-content;
+  position: absolute;
+  inset: 0;
   border: 1px solid #bcb9a0;
   border-radius: 8px;
   background: rgb(212 210 188);
   overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform .6s cubic-bezier(.4, .0, .2, 1);
 }
+
+.card-back {
+  transform: rotateY(180deg);
+  background: #fff;
+  border-color: #c8c5b0;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 20px;
+}
+
+.card-flip.flipped .card-front { transform: rotateY(180deg); }
+.card-flip.flipped .card-back { transform: rotateY(0); }
+
+.qr-title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: center;
+}
+
+.qr-canvas {
+  width: min(280px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+
+.qr-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgb(212 210 188 / .4);
+  border: 1px solid #c8c5b0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.qr-info svg { flex: none; width: 22px; height: 22px; color: rgb(94 90 77); }
 
 .card-head {
   display: flex;
@@ -163,8 +215,8 @@ main { position: relative; z-index: 1; min-height: 100%; }
 .photo-add:focus-visible, .add:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .facts { padding-top: 2px; font-weight: 500; }
-.facts dt { color: #525040; font-size: 13.5px; line-height: 1.25; }
-.facts dd { margin: 6px 0 16px; font-size: 15.5px; line-height: 1.25; white-space: nowrap; }
+.facts dt { color: rgb(94 90 77); font-size: 13.5px; line-height: 1.25; }
+.facts dd { margin: 6px 0 16px; font-size: 15.5px; line-height: 1.25; white-space: nowrap; color: var(--ink); }
 .facts dd:last-child { margin-bottom: 0; }
 
 .updated {
@@ -197,7 +249,7 @@ main { position: relative; z-index: 1; min-height: 100%; }
   gap: 12px;
   padding: 30px 16px 16px;
 }
-.status { color: #565030; font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+.status { color: rgb(88 85 70); font-size: 13.5px; font-weight: 500; line-height: 1.3; }
 .name { margin-top: 8px; font-size: 21px; font-weight: 500; line-height: 1.2; text-transform: uppercase; }
 
 .add { width: 44px; height: 44px; background: #ed8f37; color: #282321; }
@@ -246,6 +298,7 @@ main { position: relative; z-index: 1; min-height: 100%; }
   width: calc(25% + 20px);
   border-radius: 999px;
   background: linear-gradient(to bottom, #d7d5bf, #dedcc8);
+  box-shadow: 0 0 0 .6px rgb(165 163 143 / .5), inset 0 1px 1px rgb(255 255 255 / .25);
 }
 
 .tab {
@@ -270,6 +323,29 @@ main { position: relative; z-index: 1; min-height: 100%; }
 }
 .tab[aria-current] { font-weight: 700; }
 .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; }
+
+/* Home: outline when inactive */
+.tab:not([aria-current])[data-screen="home"] svg .solid {
+  fill: none;
+  stroke: currentColor;
+}
+.tab:not([aria-current])[data-screen="home"] svg line {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+/* Services: filled when active */
+.tab[aria-current][data-screen="services"] svg rect {
+  fill: currentColor;
+  stroke: none;
+}
+/* Map: filled with light diamond when active */
+.tab[aria-current][data-screen="map"] svg rect:not(.solid) {
+  fill: currentColor;
+  stroke: none;
+}
+.tab[aria-current][data-screen="map"] svg .solid { fill: #e4e3cf; }
+/* Menu: thicker lines when active */
+.tab[aria-current][data-screen="menu"] svg { stroke-width: 2.8; stroke-linecap: round; }
 
 .tab svg {
   width: 24px;

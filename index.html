@@ -32,51 +32,62 @@
   <!-- Верхний слой: сюда ляжет содержимое каждого раздела -->
   <main>
     <section class="screen" id="home" aria-label="Главная">
-      <article class="card">
-        <header class="card-head">
-          <h1>Профиль</h1>
-          <svg class="badge" viewBox="0 0 50 50" aria-hidden="true">
-            <path d="M25 1C29 1 30 8.8 35.6 14.4S49 21 49 25 41.2 30 35.6 35.6 29 49 25 49 20 41.2 14.4 35.6 1 29 1 25 8.8 20 14.4 14.4 21 1 25 1z"/>
-            <path d="M25 1C29 1 30 8.8 35.6 14.4S49 21 49 25 41.2 30 35.6 35.6 29 49 25 49 20 41.2 14.4 35.6 1 29 1 25 8.8 20 14.4 14.4 21 1 25 1z" transform="rotate(45 25 25)"/>
-            <path d="m18.5 25 4.8 5.2 8.4-9"/>
-          </svg>
-        </header>
-
-        <div class="card-body">
-          <div class="photo">
-            <svg viewBox="0 0 238 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-              <ellipse cx="119" cy="132" rx="63" ry="70"/>
-              <path d="M0 320v-35c12-39 60-66 119-66s107 27 119 66v35z"/>
+      <div class="card-flip" id="cardFlip">
+        <article class="card card-front">
+          <header class="card-head">
+            <h1>Профиль</h1>
+            <svg class="badge" viewBox="0 0 50 50" aria-hidden="true">
+              <path d="M25 1C29 1 30 8.8 35.6 14.4S49 21 49 25 41.2 30 35.6 35.6 29 49 25 49 20 41.2 14.4 35.6 1 29 1 25 8.8 20 14.4 14.4 21 1 25 1z"/>
+              <path d="M25 1C29 1 30 8.8 35.6 14.4S49 21 49 25 41.2 30 35.6 35.6 29 49 25 49 20 41.2 14.4 35.6 1 29 1 25 8.8 20 14.4 14.4 21 1 25 1z" transform="rotate(45 25 25)"/>
+              <path d="m18.5 25 4.8 5.2 8.4-9"/>
             </svg>
-            <button class="photo-add" type="button" aria-label="Добавить фото">
-              <svg viewBox="0 0 24 21" aria-hidden="true">
-                <path d="M14.5 1.6H9.3a1.5 1.5 0 0 0-1.2.6L6.7 4.1a1.5 1.5 0 0 1-1.2.6H3.6a2 2 0 0 0-2 2V17a2 2 0 0 0 2 2h16.2a2 2 0 0 0 2-2V9.4M19.6 1v6M16.6 4h6"/>
-                <circle cx="11.7" cy="11.6" r="3.9"/>
+          </header>
+
+          <div class="card-body">
+            <div class="photo">
+              <svg viewBox="0 0 238 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <ellipse cx="119" cy="132" rx="63" ry="70"/>
+                <path d="M0 320v-35c12-39 60-66 119-66s107 27 119 66v35z"/>
               </svg>
+              <button class="photo-add" type="button" aria-label="Добавить фото">
+                <svg viewBox="0 0 24 21" aria-hidden="true">
+                  <path d="M14.5 1.6H9.3a1.5 1.5 0 0 0-1.2.6L6.7 4.1a1.5 1.5 0 0 1-1.2.6H3.6a2 2 0 0 0-2 2V17a2 2 0 0 0 2 2h16.2a2 2 0 0 0 2-2V9.4M19.6 1v6M16.6 4h6"/>
+                  <circle cx="11.7" cy="11.6" r="3.9"/>
+                </svg>
+              </button>
+            </div>
+
+            <dl class="facts">
+              <dt>Дата<br>регистрации:</dt><dd>18.03.1994</dd>
+              <dt>Срок<br>действия:</dt><dd>До 12.05.2029</dd>
+              <dt>Тип<br>аккаунта:</dt><dd>Базовый</dd>
+            </dl>
+          </div>
+
+          <div class="updated" aria-label="Статус обновления">
+            <div class="marquee"><span></span><span></span></div>
+          </div>
+
+          <footer class="card-foot">
+            <div>
+              <p class="status">Подтверждённый профиль</p>
+              <p class="name">Смирнов<br>Алексей<br>Дмитриевич</p>
+            </div>
+            <button class="add" type="button" aria-label="Добавить">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0v20M0 10h20"/></svg>
             </button>
+          </footer>
+        </article>
+
+        <div class="card card-back">
+          <p class="qr-title">QR-код</p>
+          <canvas class="qr-canvas" width="300" height="300"></canvas>
+          <div class="qr-info">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v5M12 8h0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <p>Используйте QR-код по назначению.</p>
           </div>
-
-          <dl class="facts">
-            <dt>Дата регистрации:</dt><dd>12.05.2024</dd>
-            <dt>Срок действия:</dt><dd>До 12.05.2029</dd>
-            <dt>Тип аккаунта:</dt><dd>Базовый</dd>
-          </dl>
         </div>
-
-        <div class="updated" aria-label="Статус обновления">
-          <div class="marquee"><span></span><span></span></div>
-        </div>
-
-        <footer class="card-foot">
-          <div>
-            <p class="status">Подтверждённый профиль</p>
-            <p class="name">Смирнов<br>Алексей<br>Дмитриевич</p>
-          </div>
-          <button class="add" type="button" aria-label="Добавить">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0v20M0 10h20"/></svg>
-          </button>
-        </footer>
-      </article>
+      </div>
     </section>
     <section class="screen" id="services" aria-label="Услуги" hidden></section>
     <section class="screen" id="map" aria-label="Карта" hidden></section>
