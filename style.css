@@ -163,8 +163,8 @@ main { position: relative; z-index: 1; min-height: 100%; }
 .photo-add:focus-visible, .add:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .facts { padding-top: 2px; font-weight: 500; }
-.facts dt { color: #525040; font-size: 13.5px; line-height: 1.25; }
-.facts dd { margin: 6px 0 16px; font-size: 15.5px; line-height: 1.25; white-space: nowrap; }
+.facts dt { color: rgb(94 90 77); font-size: 13.5px; line-height: 1.25; }
+.facts dd { margin: 6px 0 16px; font-size: 15.5px; line-height: 1.25; white-space: nowrap; color: var(--ink); }
 .facts dd:last-child { margin-bottom: 0; }
 
 .updated {
@@ -197,7 +197,7 @@ main { position: relative; z-index: 1; min-height: 100%; }
   gap: 12px;
   padding: 30px 16px 16px;
 }
-.status { color: #565030; font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+.status { color: rgb(88 85 70); font-size: 13.5px; font-weight: 500; line-height: 1.3; }
 .name { margin-top: 8px; font-size: 21px; font-weight: 500; line-height: 1.2; text-transform: uppercase; }
 
 .add { width: 44px; height: 44px; background: #ed8f37; color: #282321; }
