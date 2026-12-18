@@ -88,19 +88,71 @@ main { position: relative; z-index: 1; min-height: 100%; }
   min-height: 100dvh;
 }
 
+.card-flip {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: min(515px, calc(100dvh - var(--top) - var(--notify-height) - var(--bar-height) - var(--bar-bottom) - 40px));
+  min-height: max-content;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
 .card {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  max-width: 420px;
-  /* На низких экранах карточка сжимается за счёт пустого места над полосой */
-  height: min(515px, calc(100dvh - var(--top) - var(--notify-height) - var(--bar-height) - var(--bar-bottom) - 40px));
-  min-height: max-content;
+  position: absolute;
+  inset: 0;
   border: 1px solid #bcb9a0;
   border-radius: 8px;
   background: rgb(212 210 188);
   overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform .6s cubic-bezier(.4, .0, .2, 1);
 }
+
+.card-back {
+  transform: rotateY(180deg);
+  background: #fff;
+  border-color: #c8c5b0;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 20px;
+}
+
+.card-flip.flipped .card-front { transform: rotateY(180deg); }
+.card-flip.flipped .card-back { transform: rotateY(0); }
+
+.qr-title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: center;
+}
+
+.qr-canvas {
+  width: min(280px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+
+.qr-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgb(212 210 188 / .4);
+  border: 1px solid #c8c5b0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.qr-info svg { flex: none; width: 22px; height: 22px; color: rgb(94 90 77); }
 
 .card-head {
   display: flex;

@@ -33,3 +33,41 @@ function updateMarquee() {
 }
 updateMarquee();
 setInterval(updateMarquee, 10000);
+
+// 3D-переворот карточки
+const cardFlip = document.getElementById('cardFlip');
+if (cardFlip) {
+  cardFlip.addEventListener('click', (e) => {
+    if (e.target.closest('.photo-add, .add')) return;
+    cardFlip.classList.toggle('flipped');
+  });
+}
+
+// Генерация декоративного QR-паттерна
+const qrCanvas = document.querySelector('.qr-canvas');
+if (qrCanvas) {
+  const ctx = qrCanvas.getContext('2d');
+  const s = qrCanvas.width;
+  const m = 6;
+  const cell = s / (33 + m * 2);
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, s, s);
+  ctx.fillStyle = '#000';
+  function drawFinder(ox, oy) {
+    for (let r = 0; r < 7; r++)
+      for (let c = 0; c < 7; c++) {
+        const edge = r === 0 || r === 6 || c === 0 || c === 6;
+        const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+        if (edge || inner) ctx.fillRect((ox + c + m) * cell, (oy + r + m) * cell, cell, cell);
+      }
+  }
+  drawFinder(0, 0);
+  drawFinder(26, 0);
+  drawFinder(0, 26);
+  for (let r = 0; r < 33; r++)
+    for (let c = 0; c < 33; c++) {
+      const inF = (r < 8 && c < 8) || (r < 8 && c > 24) || (r > 24 && c < 8);
+      if (!inF && Math.random() < 0.48)
+        ctx.fillRect((c + m) * cell, (r + m) * cell, cell, cell);
+    }
+}
