@@ -246,6 +246,7 @@ main { position: relative; z-index: 1; min-height: 100%; }
   width: calc(25% + 20px);
   border-radius: 999px;
   background: linear-gradient(to bottom, #d7d5bf, #dedcc8);
+  box-shadow: 0 0 0 .6px rgb(165 163 143 / .5), inset 0 1px 1px rgb(255 255 255 / .25);
 }
 
 .tab {
@@ -270,6 +271,29 @@ main { position: relative; z-index: 1; min-height: 100%; }
 }
 .tab[aria-current] { font-weight: 700; }
 .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; }
+
+/* Home: outline when inactive */
+.tab:not([aria-current])[data-screen="home"] svg .solid {
+  fill: none;
+  stroke: currentColor;
+}
+.tab:not([aria-current])[data-screen="home"] svg line {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+/* Services: filled when active */
+.tab[aria-current][data-screen="services"] svg rect {
+  fill: currentColor;
+  stroke: none;
+}
+/* Map: filled with light diamond when active */
+.tab[aria-current][data-screen="map"] svg rect:not(.solid) {
+  fill: currentColor;
+  stroke: none;
+}
+.tab[aria-current][data-screen="map"] svg .solid { fill: #e4e3cf; }
+/* Menu: thicker lines when active */
+.tab[aria-current][data-screen="menu"] svg { stroke-width: 2.8; stroke-linecap: round; }
 
 .tab svg {
   width: 24px;
