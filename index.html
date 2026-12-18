@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Главная</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e0dcc9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Моё">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Нижний слой: фон -->
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <!-- Верхний слой: сюда ляжет содержимое каждого раздела -->
+  <main>
+    <section class="screen" id="home" aria-label="Главная"></section>
+    <section class="screen" id="services" aria-label="Услуги" hidden></section>
+    <section class="screen" id="map" aria-label="Карта" hidden></section>
+    <section class="screen" id="menu" aria-label="Меню" hidden></section>
+  </main>
+
+  <nav class="tabbar" aria-label="Разделы">
+    <div class="tabs">
+      <div class="pill" aria-hidden="true"><i></i></div>
+
+      <button class="tab" type="button" data-screen="home" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M1.4 9.9 12 1.3l10.6 8.6v10.7a2 2 0 0 1-2 2H3.4a2 2 0 0 1-2-2z"/>
+          <path class="solid" d="M8.6 22.6v-7.7a1.2 1.2 0 0 1 1.2-1.2h4.4a1.2 1.2 0 0 1 1.2 1.2v7.7z"/>
+        </svg>
+        <span>Главная</span>
+      </button>
+
+      <button class="tab" type="button" data-screen="services">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1.4" y="1.4" width="8.4" height="8.4" rx="1.4"/>
+          <rect x="14.2" y="1.4" width="8.4" height="8.4" rx="1.4"/>
+          <rect x="1.4" y="14.2" width="8.4" height="8.4" rx="1.4"/>
+          <rect x="14.2" y="14.2" width="8.4" height="8.4" rx="1.4"/>
+        </svg>
+        <span>Услуги</span>
+      </button>
+
+      <button class="tab" type="button" data-screen="map">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M1 4.9 8.3 1.5l7.4 3.4L23 1.5v17.6l-7.3 3.4-7.4-3.4L1 22.5zM8.3 1.5v17.6M15.7 4.9v17.6"/>
+        </svg>
+        <span>Карта</span>
+      </button>
+
+      <button class="tab" type="button" data-screen="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M1.8 4h20.4M1.8 12h20.4M1.8 20h20.4"/>
+        </svg>
+        <span>Меню</span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
