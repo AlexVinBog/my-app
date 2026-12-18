@@ -1,6 +1,8 @@
 :root {
   --bg: #e0dcc9;
   --ink: #0b0b09;
+  --top: calc(env(safe-area-inset-top) + 16px);
+  --notify-height: 44px;
   --bar-height: 63px;
   --bar-bottom: max(20px, calc(env(safe-area-inset-bottom) - 14px));
 }
@@ -33,15 +35,161 @@ html, body {
     linear-gradient(to bottom, #e0dcc9 0%, #dfddc9 14%, #e1dfc9 26%, #e1dfc9 80%, #e0dcc8 92%, #dfdbc8 100%);
 }
 
+/* ---------- Кнопка «Уведомления» ---------- */
+.notify {
+  position: absolute;
+  z-index: 2;
+  top: var(--top);
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: var(--notify-height);
+  padding: 0 17px 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgb(60 55 35 / .15);
+  color: var(--ink);
+  font: 400 15px/1 -apple-system, system-ui, Roboto, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .16s ease-out;
+}
+.notify:active { transform: scale(.97); }
+.notify:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.notify svg {
+  width: 18px;
+  height: 21px;
+  fill: currentColor;
+}
+
 /* ---------- Содержимое разделов ---------- */
 main { position: relative; z-index: 1; min-height: 100%; }
 
 .screen {
   min-height: 100%;
   padding:
-    calc(env(safe-area-inset-top) + 16px) 18px
+    calc(var(--top) + var(--notify-height) + 16px) 18px
     calc(var(--bar-height) + var(--bar-bottom) + 24px);
 }
+
+/* ---------- Карточка профиля ---------- */
+#home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 420px;
+  /* На низких экранах карточка сжимается за счёт пустого места над полосой */
+  height: min(515px, calc(100dvh - var(--top) - var(--notify-height) - var(--bar-height) - var(--bar-bottom) - 40px));
+  min-height: max-content;
+  border: 1px solid #bcb9a0;
+  border-radius: 8px;
+  background: rgb(212 210 188);
+  overflow: hidden;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 16px 16px;
+  color: var(--ink);
+}
+.card-head h1 { font-size: 21px; font-weight: 500; line-height: 1.2; }
+.badge { width: 33px; height: 33px; }
+
+.badge, .photo-add svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-body {
+  display: grid;
+  grid-template-columns: 155fr 136fr;
+  gap: 16px;
+  padding: 0 16px 16px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 238 / 320;
+  border-radius: 8px;
+  background: #f8f7ee;
+  overflow: hidden;
+}
+.photo > svg { display: block; width: 100%; height: 100%; fill: #bfbca6; }
+.photo-add {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 34px;
+  height: 34px;
+  background: #f8f7ee;
+  color: var(--ink);
+}
+.photo-add svg { width: 19px; height: 17px; }
+
+.photo-add, .add {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .16s ease-out;
+}
+.photo-add:active, .add:active { transform: scale(.94); }
+.photo-add:focus-visible, .add:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.facts { padding-top: 2px; font-weight: 500; }
+.facts dt { color: #525040; font-size: 13.5px; line-height: 1.25; }
+.facts dd { margin: 6px 0 16px; font-size: 15.5px; line-height: 1.25; white-space: nowrap; }
+.facts dd:last-child { margin-bottom: 0; }
+
+.updated {
+  margin-top: auto;
+  padding: 0 8px;
+  background: rgb(108 76 27);
+  color: rgb(250 244 240);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: center;
+}
+
+.card-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 30px 16px 16px;
+}
+.status { color: #565030; font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+.name { margin-top: 8px; font-size: 21px; font-weight: 500; line-height: 1.2; text-transform: uppercase; }
+
+.add { width: 44px; height: 44px; background: #ed8f37; color: #282321; }
+.add svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 4.4; }
 
 /* ---------- Нижнее меню ---------- */
 .tabbar {
@@ -124,5 +272,5 @@ main { position: relative; z-index: 1; min-height: 100%; }
 .tab:active svg { transform: scale(.9); }
 
 @media (prefers-reduced-motion: reduce) {
-  .pill, .tab svg { transition: none; }
+  .pill, .tab svg, .notify, .photo-add, .add { transition: none; }
 }
