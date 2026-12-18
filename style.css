@@ -169,13 +169,25 @@ main { position: relative; z-index: 1; min-height: 100%; }
 
 .updated {
   margin-top: auto;
-  padding: 0 8px;
+  overflow: hidden;
   background: rgb(108 76 27);
   color: rgb(250 244 240);
   font-size: 13.5px;
   font-weight: 500;
-  line-height: 24px;
-  text-align: center;
+  line-height: 28px;
+  white-space: nowrap;
+}
+.marquee {
+  display: inline-flex;
+  animation: marquee var(--dur, 12s) linear infinite;
+}
+.marquee span { padding-right: 2em; }
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
 }
 
 .card-foot {
