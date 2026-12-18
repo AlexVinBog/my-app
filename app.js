@@ -13,6 +13,14 @@ function open(name) {
     }
   });
   screens.forEach((screen) => { screen.hidden = screen.id !== name; });
+  var loader = document.querySelector('.service-loader');
+  if (loader) {
+    loader.hidden = true;
+    var err = loader.querySelector('.service-error');
+    if (err) err.remove();
+    loader.querySelector('.spinner').style.display = '';
+    if (typeof loaderTimeout !== 'undefined' && loaderTimeout) { clearTimeout(loaderTimeout); loaderTimeout = null; }
+  }
   window.scrollTo(0, 0);
 }
 
@@ -20,19 +28,29 @@ tabs.forEach((tab) => tab.addEventListener('click', () => open(tab.dataset.scree
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 
-// Бегущая строка с живой датой и временем
-function updateMarquee() {
+// Бегущая строка — время фиксируется при открытии страницы
+(function () {
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, '0');
   const mm = String(now.getMinutes()).padStart(2, '0');
   const dd = String(now.getDate()).padStart(2, '0');
   const mo = String(now.getMonth() + 1).padStart(2, '0');
   const yy = now.getFullYear();
-  const text = 'Документ оновлено о ' + hh + ':' + mm + ' | ' + dd + '.' + mo + '.' + yy + '  \u2022  ';
-  document.querySelectorAll('.marquee span').forEach((s) => { s.textContent = text; });
-}
-updateMarquee();
-setInterval(updateMarquee, 10000);
+  const text = 'Документ оновлено о ' + hh + ':' + mm + ' | ' + dd + '.' + mo + '.' + yy + ' \u2022\u00a0\u00a0 ';
+  document.querySelectorAll('.marquee span').forEach(function (s) { s.textContent = text; });
+  function setDur() {
+    var container = document.querySelector('.marquee');
+    if (container && container.children.length >= 2) {
+      var w = container.children[0].offsetWidth;
+      var speed = 30;
+      container.style.setProperty('--dur', (w / speed) + 's');
+    }
+  }
+  setDur();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(setDur);
+  }
+})();
 
 // 3D-переворот карточки
 const cardFlip = document.getElementById('cardFlip');
@@ -56,4 +74,25 @@ if (factsDD.length >= 2 && qrDateEl) {
     qrDateEl.textContent = raw;
   }
 }
+
+var loaderTimeout = null;
+document.querySelectorAll('.service-item').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var loader = document.querySelector('.service-loader');
+    if (loader) {
+      loader.hidden = false;
+      var err = loader.querySelector('.service-error');
+      if (err) err.remove();
+      loader.querySelector('.spinner').style.display = '';
+      if (loaderTimeout) clearTimeout(loaderTimeout);
+      loaderTimeout = setTimeout(function () {
+        loader.querySelector('.spinner').style.display = 'none';
+        var msg = document.createElement('p');
+        msg.className = 'service-error';
+        msg.textContent = 'Вибачте, нажаль сталася технічна помилка. Ми вже працюємо над цим.';
+        loader.appendChild(msg);
+      }, 15000);
+    }
+  });
+});
 

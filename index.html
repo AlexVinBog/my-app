@@ -13,8 +13,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,7 +33,7 @@
       <div class="card-flip" id="cardFlip">
         <article class="card card-front">
           <header class="card-head">
-            <h1>Профиль</h1>
+            <h1>Резерв ID</h1>
             <svg class="badge" viewBox="0 0 50 50" aria-hidden="true">
               <path d="M25 1C29 1 30 8.8 35.6 14.4S49 21 49 25 41.2 30 35.6 35.6 29 49 25 49 20 41.2 14.4 35.6 1 29 1 25 8.8 20 14.4 14.4 21 1 25 1z"/>
               <path d="M25 1C29 1 30 8.8 35.6 14.4S49 21 49 25 41.2 30 35.6 35.6 29 49 25 49 20 41.2 14.4 35.6 1 29 1 25 8.8 20 14.4 14.4 21 1 25 1z" transform="rotate(45 25 25)"/>
@@ -45,33 +43,23 @@
 
           <div class="card-body">
             <div class="photo">
-              <svg viewBox="0 0 238 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-                <ellipse cx="119" cy="132" rx="63" ry="70"/>
-                <path d="M0 320v-35c12-39 60-66 119-66s107 27 119 66v35z"/>
-              </svg>
-              <button class="photo-add" type="button" aria-label="Добавить фото">
-                <svg viewBox="0 0 24 21" aria-hidden="true">
-                  <path d="M14.5 1.6H9.3a1.5 1.5 0 0 0-1.2.6L6.7 4.1a1.5 1.5 0 0 1-1.2.6H3.6a2 2 0 0 0-2 2V17a2 2 0 0 0 2 2h16.2a2 2 0 0 0 2-2V9.4M19.6 1v6M16.6 4h6"/>
-                  <circle cx="11.7" cy="11.6" r="3.9"/>
-                </svg>
-              </button>
+              <img src="photo.jpg" alt="Фото" class="photo-img">
             </div>
 
             <dl class="facts">
-              <dt>Дата<br>регистрации:</dt><dd>18.03.1994</dd>
-              <dt>Срок<br>действия:</dt><dd>До 12.05.2029</dd>
-              <dt>Тип<br>аккаунта:</dt><dd>Базовый</dd>
+              <dt>Дата<br>народження:</dt><dd>18.03.1994</dd>
+              <dt>Відстрочка<br>до:</dt><dd>11.03.2027</dd>
             </dl>
           </div>
 
           <div class="updated" aria-label="Статус обновления">
-            <div class="marquee"><span></span><span></span></div>
+            <div class="marquee"><span></span><span></span><span></span></div>
           </div>
 
           <footer class="card-foot">
             <div>
-              <p class="status">Подтверждённый профиль</p>
-              <p class="name">Смирнов<br>Алексей<br>Дмитриевич</p>
+              <p class="status">Військовозобов'язаний</p>
+              <p class="name">Богданов<br>Олександр<br>Володимирович</p>
             </div>
             <button class="add" type="button" aria-label="Добавить">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0v20M0 10h20"/></svg>
@@ -89,9 +77,75 @@
         </div>
       </div>
     </section>
-    <section class="screen" id="services" aria-label="Услуги" hidden></section>
-    <section class="screen" id="map" aria-label="Карта" hidden></section>
-    <section class="screen" id="menu" aria-label="Меню" hidden></section>
+    <section class="screen" id="services" aria-label="Услуги" hidden>
+      <h2 class="screen-title">Сервіси</h2>
+      <ul class="service-list">
+        <li><button class="service-item" type="button"><span>Виправити дані онлайн</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+        <li><button class="service-item" type="button"><span>Запит на відстрочку</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+        <li><button class="service-item" type="button"><span>Направлення на ВЛК</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+        <li><button class="service-item" type="button"><span>Розширені дані з реєстру</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+        <li><button class="service-item" type="button"><span>Стати на облік</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+        <li><button class="service-item" type="button"><span>Уточнити контактні дані</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+        <li><button class="service-item" type="button"><span>Штрафи</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      </ul>
+      <div class="service-loader" hidden>
+        <div class="spinner"></div>
+      </div>
+    </section>
+    <section class="screen" id="map" aria-label="Карта" hidden>
+      <div class="vacancy-page">
+        <button class="vacancy-help" type="button" aria-label="Допомога">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.3c0 1.7-2.5 2-2.5 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+        </button>
+        <h2 class="vacancy-title">Вакансії</h2>
+        <p class="vacancy-text">Тут знаходяться актуальні посади для служби в українському війську, надані у співпраці з платформою Lobby X.</p>
+        <p class="vacancy-text">Це найбільший перелік пропозицій, який допоможе знайти ту, що підходить саме вам. Обирайте варіанти, подавайте заявки у кілька кліків і очікуйте відповіді від бригади.</p>
+        <div class="vacancy-bottom">
+          <label class="vacancy-check"><input type="checkbox"><span>Більше не показувати</span></label>
+          <button class="vacancy-btn" type="button">Почати</button>
+        </div>
+      </div>
+    </section>
+    <section class="screen" id="menu" aria-label="Меню" hidden>
+      <h2 class="screen-title">Меню</h2>
+      <p class="menu-version">Версія 2.7.0</p>
+      <div class="menu-group">
+        <button class="menu-item" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="9" y1="18" x2="15" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Активні сесії</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="menu-item" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Налаштування</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="menu-group">
+        <button class="menu-item" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.3c0 1.7-2.5 2-2.5 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+          <span>Питання та відповіді</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="menu-item" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 8l10 6 10-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Служба підтримки</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="menu-item" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 6h8M8 10h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Копіювати номер пристрою</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="menu-item" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M9 3v18M13 13h4M13 17h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span>Сканувати документ</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <button class="menu-logout" type="button">Вийти</button>
+      <a class="menu-privacy" href="#">Повідомлення про обробку персональних даних</a>
+    </section>
   </main>
 
   <nav class="tabbar" aria-label="Разделы">
@@ -104,7 +158,7 @@
           <line x1="5.5" y1="18" x2="18.5" y2="18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
           <line x1="5.5" y1="23" x2="18.5" y2="23" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
         </svg>
-        <span>Главная</span>
+        <span>Резерв ID</span>
       </button>
 
       <button class="tab" type="button" data-screen="services">
@@ -114,7 +168,7 @@
           <rect x="1.5" y="14" width="8.5" height="8.5" rx="1.6"/>
           <rect x="14" y="14" width="8.5" height="8.5" rx="1.6"/>
         </svg>
-        <span>Услуги</span>
+        <span>Сервіси</span>
       </button>
 
       <button class="tab" type="button" data-screen="map">
@@ -122,7 +176,7 @@
           <rect x="1" y="1" width="18" height="24" rx="2"/>
           <rect x="6.5" y="8" width="7" height="7" rx=".8" transform="rotate(45 10 11.5)" class="solid"/>
         </svg>
-        <span>Карта</span>
+        <span>Вакансії</span>
       </button>
 
       <button class="tab" type="button" data-screen="menu">
