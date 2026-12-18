@@ -28,7 +28,7 @@ function updateMarquee() {
   const dd = String(now.getDate()).padStart(2, '0');
   const mo = String(now.getMonth() + 1).padStart(2, '0');
   const yy = now.getFullYear();
-  const text = 'Документ оновлено о ' + hh + ':' + mm + ' | ' + dd + '.' + mo + '.' + yy + ' \u00a0\u2022\u00a0 ';
+  const text = 'Документ оновлено о ' + hh + ':' + mm + ' | ' + dd + '.' + mo + '.' + yy + '  \u2022  ';
   document.querySelectorAll('.marquee span').forEach((s) => { s.textContent = text; });
 }
 updateMarquee();

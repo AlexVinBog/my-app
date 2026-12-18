@@ -230,10 +230,11 @@ main { position: relative; z-index: 1; min-height: 100%; }
   white-space: nowrap;
 }
 .marquee {
-  display: inline-flex;
-  animation: marquee var(--dur, 12s) linear infinite;
+  display: flex;
+  width: max-content;
+  animation: marquee var(--dur, 16s) linear infinite;
 }
-.marquee span { padding-right: 2em; }
+.marquee span { flex: none; }
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
