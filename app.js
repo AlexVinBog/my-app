@@ -43,13 +43,28 @@ if (cardFlip) {
   });
 }
 
+// Дата на обратной стороне карточки (берём «Срок действия» с лицевой)
+const factsDD = document.querySelectorAll('.facts dd');
+const qrDateEl = document.querySelector('.qr-date');
+if (factsDD.length >= 2 && qrDateEl) {
+  const raw = factsDD[1].textContent.replace('До ', '').trim();
+  const parts = raw.split('.');
+  if (parts.length === 3) {
+    const months = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+    qrDateEl.textContent = parseInt(parts[0], 10) + ' ' + months[parseInt(parts[1], 10) - 1] + ' ' + parts[2];
+  } else {
+    qrDateEl.textContent = raw;
+  }
+}
+
 // Генерация декоративного QR-паттерна
 const qrCanvas = document.querySelector('.qr-canvas');
 if (qrCanvas) {
   const ctx = qrCanvas.getContext('2d');
   const s = qrCanvas.width;
-  const m = 6;
-  const cell = s / (33 + m * 2);
+  const n = 45;
+  const m = 4;
+  const cell = s / (n + m * 2);
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, s, s);
   ctx.fillStyle = '#000';
@@ -62,11 +77,25 @@ if (qrCanvas) {
       }
   }
   drawFinder(0, 0);
-  drawFinder(26, 0);
-  drawFinder(0, 26);
-  for (let r = 0; r < 33; r++)
-    for (let c = 0; c < 33; c++) {
-      const inF = (r < 8 && c < 8) || (r < 8 && c > 24) || (r > 24 && c < 8);
+  drawFinder(n - 7, 0);
+  drawFinder(0, n - 7);
+  function drawAlign(cx, cy) {
+    for (let r = -2; r <= 2; r++)
+      for (let c = -2; c <= 2; c++) {
+        const edge = Math.abs(r) === 2 || Math.abs(c) === 2;
+        if (edge || (r === 0 && c === 0))
+          ctx.fillRect((cx + c + m) * cell, (cy + r + m) * cell, cell, cell);
+      }
+  }
+  const ap = [6, 22, 38];
+  for (const ay of ap)
+    for (const ax of ap) {
+      const inF = (ay < 8 && ax < 8) || (ay < 8 && ax > n - 8) || (ay > n - 8 && ax < 8);
+      if (!inF) drawAlign(ax, ay);
+    }
+  for (let r = 0; r < n; r++)
+    for (let c = 0; c < n; c++) {
+      const inF = (r < 8 && c < 8) || (r < 8 && c > n - 8) || (r > n - 8 && c < 8);
       if (!inF && Math.random() < 0.48)
         ctx.fillRect((c + m) * cell, (r + m) * cell, cell, cell);
     }

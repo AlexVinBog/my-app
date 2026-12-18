@@ -117,26 +117,28 @@ main { position: relative; z-index: 1; min-height: 100%; }
   background: #fff;
   border-color: #c8c5b0;
   align-items: center;
-  justify-content: center;
-  padding: 24px;
-  gap: 20px;
+  justify-content: space-between;
+  padding: 20px 16px;
 }
 
 .card-flip.flipped .card-front { transform: rotateY(180deg); }
 .card-flip.flipped .card-back { transform: rotateY(0); }
 
-.qr-title {
-  font-size: 17px;
+.qr-validity {
+  font-size: 16px;
   font-weight: 500;
   color: var(--ink);
   text-align: center;
+  padding: 4px 0;
 }
 
 .qr-canvas {
-  width: min(280px, 100%);
-  height: auto;
-  aspect-ratio: 1;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
   border-radius: 4px;
+  margin: 8px 0;
 }
 
 .qr-info {
@@ -144,15 +146,17 @@ main { position: relative; z-index: 1; min-height: 100%; }
   align-items: flex-start;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 8px;
-  background: rgb(212 210 188 / .4);
-  border: 1px solid #c8c5b0;
-  font-size: 14px;
+  border-radius: 10px;
+  background: rgb(212 210 188 / .35);
+  border: 1px solid rgb(200 197 176 / .6);
+  font-size: 14.5px;
   font-weight: 500;
   color: var(--ink);
-  line-height: 1.35;
+  line-height: 1.4;
+  width: 100%;
+  box-sizing: border-box;
 }
-.qr-info svg { flex: none; width: 22px; height: 22px; color: rgb(94 90 77); }
+.qr-info svg { flex: none; width: 24px; height: 24px; color: rgb(94 90 77); margin-top: 1px; }
 
 .card-head {
   display: flex;
