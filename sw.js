@@ -1,13 +1,18 @@
 // Сначала сеть (чтобы правки появлялись сразу), без интернета — сохранённая копия.
-const CACHE = 'app-v1';
-const FILES = ['./', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-180.png'];
+const CACHE = 'app-v2';
+const FILES = ['./', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-180.png', 'emblem.png', 'emblem-dark.png', 'photo.jpg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
   self.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
