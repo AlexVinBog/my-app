@@ -34,6 +34,12 @@
     pinScreen.classList.add('fade-out');
     setTimeout(function () {
       pinScreen.hidden = true;
+      // Пересчитать скорость бегущей строки после показа main
+      var container = document.querySelector('.marquee');
+      if (container && container.children.length >= 2) {
+        var w = container.children[0].offsetWidth;
+        container.style.setProperty('--dur', (w / 30) + 's');
+      }
     }, 400);
   }
 
