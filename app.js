@@ -5,15 +5,45 @@
   var dots = document.querySelectorAll('.pin-dot');
   var keys = document.querySelectorAll('.pin-key');
   var code = '';
-  var PIN = '8338';
-  var attempts = 0;
+  var PIN_HASH = 'd49cf7fc88dfb440638ea6e74ed8c528468ac73ba661ce612fe39e9cd701bfc1';
+  var LOCKOUT_STEPS = [30, 60, 120, 300];
   var locked = false;
+
+  function getAttempts() {
+    return parseInt(localStorage.getItem('pin_attempts') || '0', 10);
+  }
+  function setAttempts(n) {
+    localStorage.setItem('pin_attempts', String(n));
+  }
+  function getLockoutLevel() {
+    return parseInt(localStorage.getItem('pin_lockout_level') || '0', 10);
+  }
+  function setLockoutLevel(n) {
+    localStorage.setItem('pin_lockout_level', String(n));
+  }
+  function getLockoutUntil() {
+    return parseInt(localStorage.getItem('pin_lockout_until') || '0', 10);
+  }
+  function setLockoutUntil(ts) {
+    localStorage.setItem('pin_lockout_until', String(ts));
+  }
+  function clearLockout() {
+    localStorage.removeItem('pin_attempts');
+    localStorage.removeItem('pin_lockout_until');
+  }
+
+  async function hashPin(pin) {
+    var buf = new TextEncoder().encode(pin);
+    var digest = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(digest)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
 
   setTimeout(function () {
     splash.classList.add('fade-out');
     setTimeout(function () {
       splash.hidden = true;
       pinScreen.hidden = false;
+      checkResidualLockout();
     }, 400);
   }, 2000);
 
@@ -24,6 +54,8 @@
   }
 
   function unlockApp() {
+    clearLockout();
+    setLockoutLevel(0);
     document.querySelector('.backdrop').style.display = '';
     document.querySelector('.notify').hidden = false;
     document.querySelector('main').hidden = false;
@@ -34,7 +66,6 @@
     pinScreen.classList.add('fade-out');
     setTimeout(function () {
       pinScreen.hidden = true;
-      // Пересчитать скорость бегущей строки после показа main
       var container = document.querySelector('.marquee');
       if (container && container.children.length >= 2) {
         var w = container.children[0].offsetWidth;
@@ -45,9 +76,18 @@
 
   function lockOut() {
     locked = true;
-    var sec = 30;
+    var level = getLockoutLevel();
+    var duration = LOCKOUT_STEPS[Math.min(level, LOCKOUT_STEPS.length - 1)];
+    setLockoutLevel(level + 1);
+    setLockoutUntil(Date.now() + duration * 1000);
+    setAttempts(0);
+    runLockoutTimer(duration);
+  }
+
+  function runLockoutTimer(sec) {
+    locked = true;
     var title = document.querySelector('.pin-title');
-    var orig = title.textContent;
+    var orig = 'Код для входу';
     title.textContent = 'Зачекайте ' + sec + ' с';
     keys.forEach(function (b) { b.disabled = true; });
     var iv = setInterval(function () {
@@ -55,13 +95,21 @@
       if (sec <= 0) {
         clearInterval(iv);
         locked = false;
-        attempts = 0;
+        setAttempts(0);
         title.textContent = orig;
         keys.forEach(function (b) { b.disabled = false; });
       } else {
         title.textContent = 'Зачекайте ' + sec + ' с';
       }
     }, 1000);
+  }
+
+  function checkResidualLockout() {
+    var until = getLockoutUntil();
+    if (until > Date.now()) {
+      var remaining = Math.ceil((until - Date.now()) / 1000);
+      runLockoutTimer(remaining);
+    }
   }
 
   keys.forEach(function (btn) {
@@ -81,20 +129,24 @@
       code += key;
       updateDots();
       if (code.length === 4) {
+        var entered = code;
         setTimeout(function () {
-          if (code === PIN) {
-            unlockApp();
-          } else {
-            attempts++;
-            pinScreen.classList.add('shake');
-            dots.forEach(function (d) { d.classList.add('filled'); });
-            setTimeout(function () {
-              code = '';
-              updateDots();
-              pinScreen.classList.remove('shake');
-              if (attempts >= 3) lockOut();
-            }, 500);
-          }
+          hashPin(entered).then(function (hash) {
+            if (hash === PIN_HASH) {
+              unlockApp();
+            } else {
+              var att = getAttempts() + 1;
+              setAttempts(att);
+              pinScreen.classList.add('shake');
+              dots.forEach(function (d) { d.classList.add('filled'); });
+              setTimeout(function () {
+                code = '';
+                updateDots();
+                pinScreen.classList.remove('shake');
+                if (att >= 3) lockOut();
+              }, 500);
+            }
+          });
         }, 200);
       }
     });
