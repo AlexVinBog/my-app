@@ -6,7 +6,7 @@
   var keys = document.querySelectorAll('.pin-key');
   var code = '';
   var PIN_HASH = 'd49cf7fc88dfb440638ea6e74ed8c528468ac73ba661ce612fe39e9cd701bfc1';
-  var LOCKOUT_STEPS = [30, 60, 120, 300];
+  var LOCKOUT_BASE = 180000;
   var locked = false;
 
   function getAttempts() {
@@ -77,18 +77,27 @@
   function lockOut() {
     locked = true;
     var level = getLockoutLevel();
-    var duration = LOCKOUT_STEPS[Math.min(level, LOCKOUT_STEPS.length - 1)];
+    var duration = LOCKOUT_BASE * Math.pow(2, level);
     setLockoutLevel(level + 1);
     setLockoutUntil(Date.now() + duration * 1000);
     setAttempts(0);
     runLockoutTimer(duration);
   }
 
+  function formatTime(s) {
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    if (h > 0) return h + ' год ' + m + ' хв';
+    if (m > 0) return m + ' хв ' + sec + ' с';
+    return sec + ' с';
+  }
+
   function runLockoutTimer(sec) {
     locked = true;
     var title = document.querySelector('.pin-title');
     var orig = 'Код для входу';
-    title.textContent = 'Зачекайте ' + sec + ' с';
+    title.textContent = 'Зачекайте ' + formatTime(sec);
     keys.forEach(function (b) { b.disabled = true; });
     var iv = setInterval(function () {
       sec--;
@@ -99,7 +108,7 @@
         title.textContent = orig;
         keys.forEach(function (b) { b.disabled = false; });
       } else {
-        title.textContent = 'Зачекайте ' + sec + ' с';
+        title.textContent = 'Зачекайте ' + formatTime(sec);
       }
     }, 1000);
   }
