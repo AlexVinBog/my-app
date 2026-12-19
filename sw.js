@@ -1,6 +1,6 @@
 // Сначала сеть (чтобы правки появлялись сразу), без интернета — сохранённая копия.
-const CACHE = 'app-v6';
-const FILES = ['./', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-180.png', 'emblem.png', 'emblem-dark.png', 'photo.jpg'];
+const CACHE = 'app-v7';
+const FILES = ['./', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-180.png', 'emblem.png', 'emblem-dark.png', 'photo.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
