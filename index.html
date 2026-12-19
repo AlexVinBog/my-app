@@ -9,36 +9,79 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Моё">
+<meta name="apple-mobile-web-app-title" content="Резерв+">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Сплэш-скрин -->
+  <div id="splash" class="splash">
+    <img class="splash-emblem" src="emblem.png" alt="" aria-hidden="true">
+    <p class="splash-text">Міністерство<br>оборони<br>України</p>
+  </div>
+
+  <!-- Экран PIN-кода -->
+  <div id="pinScreen" class="pin-screen" hidden>
+    <h2 class="pin-title">Код для входу</h2>
+    <div class="pin-dots">
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-key" type="button" data-key="1">1</button>
+      <button class="pin-key" type="button" data-key="2">2</button>
+      <button class="pin-key" type="button" data-key="3">3</button>
+      <button class="pin-key" type="button" data-key="4">4</button>
+      <button class="pin-key" type="button" data-key="5">5</button>
+      <button class="pin-key" type="button" data-key="6">6</button>
+      <button class="pin-key" type="button" data-key="7">7</button>
+      <button class="pin-key" type="button" data-key="8">8</button>
+      <button class="pin-key" type="button" data-key="9">9</button>
+      <button class="pin-key pin-face" type="button" data-key="face" aria-label="Face ID">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="10" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="29" y="1" width="10" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="1" y="29" width="10" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="29" y="29" width="10" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="15" cy="16" r="1.8" fill="currentColor"/>
+          <circle cx="25" cy="16" r="1.8" fill="currentColor"/>
+          <path d="M15 27 C15 30 25 30 25 27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="pin-key" type="button" data-key="0">0</button>
+      <button class="pin-key pin-delete" type="button" data-key="delete" aria-label="Видалити">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 3 L2 12 9 21 22 21 22 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M13 9l4 6M17 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <p class="pin-forgot">Не пам'ятаю код для входу</p>
+  </div>
+
   <!-- Нижний слой: фон -->
   <div class="backdrop" aria-hidden="true"></div>
 
   <!-- Кнопка справа вверху, видна во всех разделах -->
-  <button class="notify" type="button">
-    <span>Уведомления</span>
+  <button class="notify" type="button" hidden>
+    <span>Сповіщення</span>
     <svg viewBox="0 0 27 31" aria-hidden="true">
       <path d="M11.3 0h4.4a7.8 7.8 0 0 1 7.5 5.9l3.7 16a1.9 1.9 0 0 1-1.9 2.5H2a1.9 1.9 0 0 1-1.9-2.5l3.7-16A7.8 7.8 0 0 1 11.3 0zM7.9 27.7h11.2c-1.2 2-3.2 3.3-5.6 3.3s-4.4-1.3-5.6-3.3z"/>
     </svg>
   </button>
 
   <!-- Верхний слой: сюда ляжет содержимое каждого раздела -->
-  <main>
+  <main hidden>
     <section class="screen" id="home" aria-label="Главная">
       <div class="card-flip" id="cardFlip">
         <article class="card card-front">
           <header class="card-head">
             <h1>Резерв ID</h1>
-            <svg class="badge" viewBox="0 0 50 50" aria-hidden="true">
-              <path d="M25 1C29 1 30 8.8 35.6 14.4S49 21 49 25 41.2 30 35.6 35.6 29 49 25 49 20 41.2 14.4 35.6 1 29 1 25 8.8 20 14.4 14.4 21 1 25 1z"/>
-              <path d="M25 1C29 1 30 8.8 35.6 14.4S49 21 49 25 41.2 30 35.6 35.6 29 49 25 49 20 41.2 14.4 35.6 1 29 1 25 8.8 20 14.4 14.4 21 1 25 1z" transform="rotate(45 25 25)"/>
-              <path d="m18.5 25 4.8 5.2 8.4-9"/>
-            </svg>
+            <img class="badge-emblem" src="emblem-dark.png" alt="" aria-hidden="true">
           </header>
 
           <div class="card-body">
@@ -148,7 +191,7 @@
     </section>
   </main>
 
-  <nav class="tabbar" aria-label="Разделы">
+  <nav class="tabbar" hidden aria-label="Разделы">
     <div class="tabs">
       <div class="pill" aria-hidden="true"><i></i></div>
 

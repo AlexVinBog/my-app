@@ -1,3 +1,74 @@
+// ---------- Сплэш + PIN ----------
+(function () {
+  var splash = document.getElementById('splash');
+  var pinScreen = document.getElementById('pinScreen');
+  var dots = document.querySelectorAll('.pin-dot');
+  var keys = document.querySelectorAll('.pin-key');
+  var code = '';
+  var PIN = '8338';
+
+  setTimeout(function () {
+    splash.classList.add('fade-out');
+    setTimeout(function () {
+      splash.hidden = true;
+      pinScreen.hidden = false;
+    }, 400);
+  }, 2000);
+
+  function updateDots() {
+    dots.forEach(function (d, i) {
+      d.classList.toggle('filled', i < code.length);
+    });
+  }
+
+  function unlockApp() {
+    document.querySelector('.backdrop').style.display = '';
+    document.querySelector('.notify').hidden = false;
+    document.querySelector('main').hidden = false;
+    document.querySelector('.tabbar').hidden = false;
+    document.querySelector('main').classList.add('app-enter');
+    document.querySelector('.tabbar').classList.add('app-enter');
+    document.querySelector('.notify').classList.add('app-enter');
+    pinScreen.classList.add('fade-out');
+    setTimeout(function () {
+      pinScreen.hidden = true;
+    }, 400);
+  }
+
+  keys.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.dataset.key;
+      if (key === 'face') {
+        unlockApp();
+        return;
+      }
+      if (key === 'delete') {
+        code = code.slice(0, -1);
+        updateDots();
+        return;
+      }
+      if (code.length >= 4) return;
+      code += key;
+      updateDots();
+      if (code.length === 4) {
+        setTimeout(function () {
+          if (code === PIN) {
+            unlockApp();
+          } else {
+            pinScreen.classList.add('shake');
+            dots.forEach(function (d) { d.classList.add('filled'); });
+            setTimeout(function () {
+              code = '';
+              updateDots();
+              pinScreen.classList.remove('shake');
+            }, 500);
+          }
+        }, 200);
+      }
+    });
+  });
+})();
+
 const tabs = [...document.querySelectorAll('.tab')];
 const screens = [...document.querySelectorAll('.screen')];
 const bar = document.querySelector('.tabs');
