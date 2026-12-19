@@ -6,6 +6,8 @@
   var keys = document.querySelectorAll('.pin-key');
   var code = '';
   var PIN = '8338';
+  var attempts = 0;
+  var locked = false;
 
   setTimeout(function () {
     splash.classList.add('fade-out');
@@ -35,8 +37,30 @@
     }, 400);
   }
 
+  function lockOut() {
+    locked = true;
+    var sec = 30;
+    var title = document.querySelector('.pin-title');
+    var orig = title.textContent;
+    title.textContent = 'Зачекайте ' + sec + ' с';
+    keys.forEach(function (b) { b.disabled = true; });
+    var iv = setInterval(function () {
+      sec--;
+      if (sec <= 0) {
+        clearInterval(iv);
+        locked = false;
+        attempts = 0;
+        title.textContent = orig;
+        keys.forEach(function (b) { b.disabled = false; });
+      } else {
+        title.textContent = 'Зачекайте ' + sec + ' с';
+      }
+    }, 1000);
+  }
+
   keys.forEach(function (btn) {
     btn.addEventListener('click', function () {
+      if (locked) return;
       var key = btn.dataset.key;
       if (key === 'face') {
         unlockApp();
@@ -55,12 +79,14 @@
           if (code === PIN) {
             unlockApp();
           } else {
+            attempts++;
             pinScreen.classList.add('shake');
             dots.forEach(function (d) { d.classList.add('filled'); });
             setTimeout(function () {
               code = '';
               updateDots();
               pinScreen.classList.remove('shake');
+              if (attempts >= 3) lockOut();
             }, 500);
           }
         }, 200);
