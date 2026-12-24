@@ -60,7 +60,15 @@
         </svg>
       </button>
     </div>
-    <p class="pin-forgot">Не пам'ятаю код для входу</p>
+    <p class="pin-forgot" id="pinForgotBtn">Не пам'ятаю код для входу</p>
+  </div>
+
+  <div id="resetScreen" class="reset-screen" hidden>
+    <h2 class="reset-title">Введіть пароль відновлення</h2>
+    <input type="password" id="resetInput" class="reset-input" placeholder="Пароль" autocomplete="off">
+    <p id="resetError" class="reset-error" hidden>Невірний пароль</p>
+    <button type="button" id="resetSubmit" class="reset-btn">Скинути блокування</button>
+    <p class="reset-back" id="resetBack">Повернутися</p>
   </div>
 
   <!-- Нижний слой: фон -->

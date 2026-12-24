@@ -123,6 +123,38 @@ html, body {
   font-weight: 400;
   color: var(--ink);
   opacity: .6;
+  cursor: pointer;
+}
+.reset-screen {
+  position: fixed; inset: 0; z-index: 1100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--bg);
+  padding: 32px;
+  font-family: 'e-Ukraine', -apple-system, system-ui, Roboto, sans-serif;
+}
+.reset-title {
+  font-size: 20px; font-weight: 500; text-align: center; margin-bottom: 32px;
+}
+.reset-input {
+  width: 100%; max-width: 280px; padding: 14px 16px;
+  font: 400 16px/1.4 'e-Ukraine', -apple-system, system-ui, Roboto, sans-serif;
+  border: 1.5px solid #a8a58e; border-radius: 10px;
+  background: #fff; color: var(--ink);
+  outline: none; text-align: center;
+}
+.reset-input:focus { border-color: var(--ink); }
+.reset-error {
+  margin-top: 12px; font-size: 14px; color: #c33; font-weight: 400;
+}
+.reset-btn {
+  margin-top: 24px; padding: 14px 32px;
+  font: 500 15px/1 'e-Ukraine', -apple-system, system-ui, Roboto, sans-serif;
+  background: #e8a848; color: #000; border: 0; border-radius: 10px; cursor: pointer;
+}
+.reset-btn:active { transform: scale(.97); }
+.reset-back {
+  margin-top: 24px; font-size: 14px; font-weight: 400;
+  color: var(--ink); opacity: .6; cursor: pointer;
 }
 .pin-screen.shake .pin-dots {
   animation: shake .4s ease;

@@ -1,5 +1,5 @@
 // Сначала сеть (чтобы правки появлялись сразу), без интернета — сохранённая копия.
-const CACHE = 'app-v10';
+const CACHE = 'app-v11';
 const FILES = ['./', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-180.png', 'emblem.png', 'emblem-dark.png', 'photo.png'];
 
 self.addEventListener('install', (event) => {

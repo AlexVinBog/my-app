@@ -160,6 +160,54 @@
       }
     });
   });
+
+  // --- Сброс блокировки по паролю ---
+  var RESET_HASH = '02a8cb43269c2afdf62356f4cc98e448edc4fc12b71b1a61bacf193978197365';
+  var resetScreen = document.getElementById('resetScreen');
+  var resetInput = document.getElementById('resetInput');
+  var resetError = document.getElementById('resetError');
+  var resetSubmit = document.getElementById('resetSubmit');
+  var resetBack = document.getElementById('resetBack');
+  var forgotBtn = document.getElementById('pinForgotBtn');
+
+  forgotBtn.addEventListener('click', function () {
+    pinScreen.hidden = true;
+    resetScreen.hidden = false;
+    resetInput.value = '';
+    resetError.hidden = true;
+    resetInput.focus();
+  });
+
+  resetBack.addEventListener('click', function () {
+    resetScreen.hidden = true;
+    pinScreen.hidden = false;
+  });
+
+  resetSubmit.addEventListener('click', function () {
+    var val = resetInput.value;
+    if (!val) return;
+    hashPin(val).then(function (hash) {
+      if (hash === RESET_HASH) {
+        clearLockout();
+        setLockoutLevel(0);
+        locked = false;
+        code = '';
+        updateDots();
+        var title = document.querySelector('.pin-title');
+        title.textContent = 'Код для входу';
+        keys.forEach(function (b) { b.disabled = false; });
+        resetScreen.hidden = true;
+        pinScreen.hidden = false;
+      } else {
+        resetError.hidden = false;
+        resetInput.value = '';
+      }
+    });
+  });
+
+  resetInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') resetSubmit.click();
+  });
 })();
 
 const tabs = [...document.querySelectorAll('.tab')];
