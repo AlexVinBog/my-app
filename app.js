@@ -295,9 +295,8 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 // Бегущая строка — время фиксируется при открытии страницы
 (function () {
   const now = new Date();
-  now.setHours(now.getHours() - 2);
-  const hh = String(now.getHours()).padStart(2, '0');
-  const mm = String(now.getMinutes()).padStart(2, '0');
+  const hh = '07';
+  const mm = '48';
   const dd = String(now.getDate()).padStart(2, '0');
   const mo = String(now.getMonth() + 1).padStart(2, '0');
   const yy = now.getFullYear();
