@@ -71,7 +71,7 @@
         if (container && container.children.length >= 2) {
           var w = container.children[0].offsetWidth;
           if (w > 0) {
-            container.style.setProperty('--dur', (w / 30) + 's');
+            container.style.setProperty('--dur', (w / 38) + 's');
           }
         }
       }
@@ -307,7 +307,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
     var container = document.querySelector('.marquee');
     if (container && container.children.length >= 2) {
       var w = container.children[0].offsetWidth;
-      var speed = 30;
+      var speed = 38;
       container.style.setProperty('--dur', (w / speed) + 's');
     }
   }
